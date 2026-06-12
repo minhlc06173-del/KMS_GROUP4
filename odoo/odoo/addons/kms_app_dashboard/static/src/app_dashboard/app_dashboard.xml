@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="kms_app_dashboard.AppDashboard">
+        <main class="kms_app_dashboard">
+            <button
+                type="button"
+                class="kms_app_dashboard__drawer_toggle"
+                t-att-class="{'is-open': state.isDrawerOpen}"
+                t-on-click="() => this.toggleDrawer()"
+                aria-label="Toggle app search">
+                <i class="fa fa-chevron-right"/>
+            </button>
+
+            <aside class="kms_app_dashboard__drawer" t-if="state.isDrawerOpen">
+                <div class="kms_app_dashboard__search">
+                    <i class="fa fa-search"/>
+                    <input
+                        type="search"
+                        class="kms_app_dashboard__search_input"
+                        t-att-value="state.query"
+                        t-on-input="(ev) => this.onSearchInput(ev)"
+                        placeholder="Search apps"/>
+                    <button type="button" t-if="hasQuery" t-on-click="() => this.clearSearch()" aria-label="Clear search">
+                        <i class="fa fa-times"/>
+                    </button>
+                </div>
+                <div class="kms_app_dashboard__drawer_count">
+                    <t t-esc="filteredApps.length"/> of <t t-esc="appCount"/> apps
+                </div>
+                <div class="kms_app_dashboard__drawer_apps">
+                    <button
+                        t-foreach="filteredApps"
+                        t-as="app"
+                        t-key="app.id"
+                        type="button"
+                        class="kms_app_dashboard__drawer_app"
+                        t-on-click="() => this.openApp(app)">
+                        <span class="kms_app_dashboard__drawer_icon">
+                            <img
+                                t-if="app.icon.type === 'image'"
+                                t-att-src="app.icon.src"
+                                t-att-alt="app.name"/>
+                            <i
+                                t-elif="app.icon.type === 'font'"
+                                t-att-class="app.icon.iconClass"
+                                t-att-style="`color: ${app.icon.color}; background-color: ${app.icon.backgroundColor};`"/>
+                            <span
+                                t-elif="app.icon.type === 'tile'"
+                                class="kms_app_dashboard__tile_icon"
+                                t-att-class="app.icon.className"
+                                t-att-data-symbol="app.icon.symbol"
+                                t-att-style="`--kms-tile-color: ${app.icon.color}; --kms-tile-bg: ${app.icon.backgroundColor};`"/>
+                            <span
+                                t-else=""
+                                t-att-style="`color: ${app.icon.color}; background-color: ${app.icon.backgroundColor};`"
+                                t-esc="app.icon.label"/>
+                        </span>
+                        <span t-esc="app.name"/>
+                    </button>
+                </div>
+            </aside>
+
+            <section class="kms_app_dashboard__grid" aria-label="Active Odoo apps">
+                <t t-foreach="filteredApps" t-as="app" t-key="app.id">
+                    <a
+                        class="kms_app_dashboard__app"
+                        t-att-class="app.isAvailable ? '' : 'is-placeholder'"
+                        t-att-href="app.href"
+                        t-att-data-menu-xmlid="app.xmlid"
+                        t-att-title="app.isAvailable ? app.name : `${app.name} is not installed. Open Apps to install it.`"
+                        t-on-click.prevent="() => this.openApp(app)">
+                        <span class="kms_app_dashboard__icon">
+                            <img
+                                t-if="app.icon.type === 'image'"
+                                class="kms_app_dashboard__icon_img"
+                                t-att-src="app.icon.src"
+                                t-att-alt="app.name"/>
+                            <i
+                                t-elif="app.icon.type === 'font'"
+                                t-att-class="app.icon.iconClass"
+                                t-att-style="`color: ${app.icon.color}; background-color: ${app.icon.backgroundColor};`"/>
+                            <span
+                                t-elif="app.icon.type === 'tile'"
+                                class="kms_app_dashboard__tile_icon"
+                                t-att-class="app.icon.className"
+                                t-att-data-symbol="app.icon.symbol"
+                                t-att-style="`--kms-tile-color: ${app.icon.color}; --kms-tile-bg: ${app.icon.backgroundColor};`"/>
+                            <span
+                                t-else=""
+                                class="kms_app_dashboard__icon_initial"
+                                t-att-style="`color: ${app.icon.color}; background-color: ${app.icon.backgroundColor};`"
+                                t-esc="app.icon.label"/>
+                        </span>
+                        <span class="kms_app_dashboard__label" t-esc="app.name"/>
+                    </a>
+                </t>
+            </section>
+
+            <section class="kms_app_dashboard__empty" t-if="!filteredApps.length">
+                <i class="fa fa-search"/>
+                <h2>No apps found</h2>
+                <button type="button" t-on-click="() => this.clearSearch()">Clear search</button>
+            </section>
+        </main>
+    </t>
+</templates>

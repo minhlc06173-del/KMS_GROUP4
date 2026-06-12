@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="ai_assistant_page" name="CityRise AI Assistant">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="cityrise-ai" t-att-data-internal="'1' if is_internal else '0'">
+                    <div class="cityrise-ai-shell">
+                        <div class="cityrise-ai-header">
+                            <div>
+                                <p class="cityrise-ai-kicker">CityRise</p>
+                                <h1>AI Assistant</h1>
+                            </div>
+                            <span t-if="is_internal" class="cityrise-ai-badge">Internal</span>
+                            <span t-else="" class="cityrise-ai-badge">Customer</span>
+                        </div>
+                        <div class="cityrise-ai-thread" aria-live="polite">
+                            <div class="cityrise-ai-message cityrise-ai-message-bot">
+                                <p>Xin chào, mình có thể hỗ trợ thông tin sản phẩm CityRise, tìm căn hộ theo giá, trả lời thông tin công khai và chuyển yêu cầu tư vấn cho đội ngũ phụ trách.</p>
+                            </div>
+                        </div>
+                        <div class="cityrise-ai-prompts">
+                            <button type="button" data-question="Danh sách sản phẩm đang bán">Danh sách sản phẩm</button>
+                            <button type="button" data-question="Căn hộ rẻ nhất là gì?">Căn hộ rẻ nhất</button>
+                            <button type="button" data-question="Căn hộ từ 10 đến 15 tỷ">10-15 tỷ</button>
+                            <button type="button" data-question="Tôi cần tư vấn căn hộ 90x">Cần tư vấn</button>
+                        </div>
+                        <form class="cityrise-ai-form">
+                            <textarea name="question" rows="3" placeholder="Nhập câu hỏi của bạn..." required="required"></textarea>
+                            <div class="cityrise-ai-contact">
+                                <input name="visitor_name" placeholder="Tên của bạn"/>
+                                <input name="visitor_phone" placeholder="Số điện thoại"/>
+                                <input name="visitor_email" placeholder="Email"/>
+                            </div>
+                            <button type="submit">Send</button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,35 @@
+# Python runtime
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local environments and secrets
+.env
+.venv/
+venv/
+env/
+
+# Generated vector databases and database binaries
+chroma_db/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.parquet
+*.bin
+*.index
+
+# Logs and local runtime artifacts
+*.log
+*.tmp
+odoo.conf
+odoo/filestore/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
